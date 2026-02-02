@@ -1,0 +1,133 @@
+body {
+  background-color: #f0f0f0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+}
+
+.calculator {
+  background-color: #1c1c1c;
+  width: 320px;
+  padding: 20px;
+  border-radius: 30px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+  position: relative;
+}
+
+.display {
+  text-align: right;
+  color: white;
+  padding: 20px 45px 20px 20px; /* On augmente le padding à droite (45px) */
+  height: 100px;
+  margin-bottom: 20px;
+  background: #333;
+  border-radius: 20px;
+  position: relative;
+  /* On s'assure que le texte ne dépasse pas et se gère proprement */
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+#expression {
+  font-size: 1.1rem;
+  color: #aaa;
+  min-height: 25px;
+  word-break: break-all; /* Pour éviter que les longs calculs sortent du cadre */
+}
+
+#result {
+  font-size: 2.2rem;
+  font-weight: bold;
+  margin-top: 5px;
+  white-space: nowrap; /* Garde le résultat sur une ligne */
+}
+
+#history-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  color: #888;
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+#expression {
+  font-size: 1.2rem;
+  color: #aaa;
+  height: 25px;
+}
+#result {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.btn {
+  height: 60px;
+  border-radius: 20px;
+  border: none;
+  background: #333;
+  color: white;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+.special {
+  background: #94e2d5;
+  color: #1c1c1c;
+} /* Turquoise */
+.operator {
+  background: #58b1f5;
+} /* Bleu */
+.equal {
+  background: #ffffff;
+  color: #1c1c1c;
+}
+
+/* Historique Overlay */
+.history-panel {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  background: rgba(40, 40, 40, 0.95);
+  color: white;
+  border-radius: 20px;
+  padding: 20px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+}
+
+.hidden {
+  display: none;
+}
+
+#history-list {
+  list-style: none;
+  padding: 0;
+  flex-grow: 1;
+}
+#history-list li {
+  border-bottom: 1px solid #444;
+  padding: 10px 0;
+  text-align: right;
+}

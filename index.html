@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Calculatrice Moderne</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="calculator">
+      <div class="display">
+        <button id="history-btn">🕒</button>
+        <div id="expression"></div>
+        <div id="result">0</div>
+      </div>
+
+      <div class="buttons">
+        <button class="btn special" onclick="clearAll()">AC</button>
+        <button class="btn special" onclick="append('()')">()</button>
+        <button class="btn special" onclick="append('%')">%</button>
+        <button class="btn operator" onclick="append('/')">÷</button>
+
+        <button class="btn" onclick="append('7')">7</button>
+        <button class="btn" onclick="append('8')">8</button>
+        <button class="btn" onclick="append('9')">9</button>
+        <button class="btn operator" onclick="append('*')">x</button>
+
+        <button class="btn" onclick="append('4')">4</button>
+        <button class="btn" onclick="append('5')">5</button>
+        <button class="btn" onclick="append('6')">6</button>
+        <button class="btn operator" onclick="append('-')">-</button>
+
+        <button class="btn" onclick="append('1')">1</button>
+        <button class="btn" onclick="append('2')">2</button>
+        <button class="btn" onclick="append('3')">3</button>
+        <button class="btn operator" onclick="append('+')">+</button>
+
+        <button class="btn" onclick="append('0')">0</button>
+        <button class="btn" onclick="append('.')">.</button>
+        <button class="btn" onclick="backspace()">⌫</button>
+        <button class="btn equal" onclick="calculate()">=</button>
+      </div>
+
+      <div id="history-panel" class="history-panel hidden">
+        <h3>Historique</h3>
+        <ul id="history-list"></ul>
+        <button onclick="toggleHistory()">Fermer</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
